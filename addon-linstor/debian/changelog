@@ -1,0 +1,371 @@
+linstor-opennebula (3.0.4-1) experimental; urgency=medium
+
+  * postmigrate: do not deactivate read-only open resources
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 05 Dec 2024 14:34:55 +0000
+
+linstor-opennebula (3.0.3-1) experimental; urgency=medium
+
+  * tm/mv: do not fail if moving from a shutdown host
+  * gitlab: fix xmlrunner install
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 01 Aug 2024 08:24:37 +0000
+
+linstor-opennebula (3.0.2-1) experimental; urgency=medium
+
+  * tm/snap_create_live: implement (copy from snap_create)
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 11 Jun 2024 12:29:37 +0000
+
+linstor-opennebula (3.0.1-1) experimental; urgency=medium
+
+  * tm/mv: don't fail on mv from a downed host
+  * tm/mv: unlink src node after move
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Wed, 17 Jan 2024 07:08:55 +0000
+
+linstor-opennebula (3.0.0-1) experimental; urgency=medium
+
+  * extender: add get_satellite_nodes()
+  * tm/mv: add support to mv resource from and to none linstor nodes
+  * backup: forward backup call to tm/shared driver
+  * setup.cfg: build-requires deprecated -> build_requires
+  * context: remove context handling from linstor plugin
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Mon, 15 Jan 2024 08:52:51 +0000
+
+linstor-opennebula (2.2.2-1) experimental; urgency=medium
+
+  * tm/delete: fix out of bounds error
+  * fix non hyperconverged setups
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Fri, 17 Nov 2023 07:59:42 +0000
+
+linstor-opennebula (2.2.1-1) experimental; urgency=medium
+
+  * util.one_version_larger: ignore patch level by default
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Wed, 25 Oct 2023 11:23:35 +0000
+
+linstor-opennebula (2.2.0-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * one/vm: fix missing return
+  * resize: prefer VM disk info and user DRIVER instead of FORMAT
+  * tm/context: fix copying files from file datastores
+
+  [ antnjakushin ]
+  * tm/monitor: fix for 6.8 using new stdin read
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Wed, 25 Oct 2023 09:00:18 +0000
+
+linstor-opennebula (2.1.0-1) experimental; urgency=medium
+
+  * tm/context: better enter/leave logging
+  * tm/delete: do not delete shared(ro-opened) drbd diskless resources
+  * improve one version parsing
+  * datastore/stat: forward call to fs(common) driver
+  * datastore: 6.8 compatibility
+  * update README.md
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Mon, 15 May 2023 07:24:13 +0000
+
+linstor-opennebula (2.0.0-1) experimental; urgency=medium
+
+  * deploy: Fix incorrect place-count on resource-group with prefer node
+  * util: rename error_message to log_error
+  * clone: use linstor new clone feature
+  * clone-zfs: use zfs clone feature
+  * clone: fix storage pool check
+  * remove deprecated datastore attributes: LINSTOR_*
+  * monitor: show datastore name in exit log
+  * clone-resize: correctly wait until resources are ready
+  * fix dependency versions
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 15 Mar 2022 12:00:43 +0000
+
+linstor-opennebula (1.1.1-1) experimental; urgency=medium
+
+  * ds/mkfs: fix correctly executing mkfs on remote nodes
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 20 Apr 2021 10:09:13 +0000
+
+linstor-opennebula (1.1.0-1) experimental; urgency=medium
+
+  * add fuseblk as shared exception for deleting
+  * util: modernize ssh_monitor_and_log, add detect_image_format
+  * image/vm: ensure "" is returned instead of None for str values
+  * extender: use $QEMU_IMG env var instead of qemu-img itself
+  * support opennebula 6.0
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 23 Mar 2021 06:34:12 +0000
+
+linstor-opennebula (1.0.10-1) experimental; urgency=medium
+
+  * extender: dd copy, use fsync instead of sync
+  * util: improve ssh_exec_and_log function
+  * simplify multiline bash scripts
+  * improve code: PEP8
+  * fix resize for volatile disks
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Fri, 05 Feb 2021 06:49:05 +0000
+
+linstor-opennebula (1.0.9-1) experimental; urgency=medium
+
+  * clone: fix prefer node mode with clone mode snapshot, using wrong stor [...]
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 09 Jul 2020 05:02:45 +0000
+
+linstor-opennebula (1.0.8-1) experimental; urgency=medium
+
+  * move error handling into a util function and improve output
+  * clone: rework new image size to work with thick lvm
+  * extender: fix incorrect return type in docstring
+  * qcow2 resize, check FORMAT and DRIVER attribute
+  * improve error message on qemu-img errors
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Mon, 29 Jun 2020 08:50:31 +0000
+
+linstor-opennebula (1.0.7-1) experimental; urgency=medium
+
+  * switch to gitlab-ci
+  * mvds: use common get_rsc_name
+  * postmigrate: do not delete the VM folder on shared network filesystems
+  * clone-snapshot: fix prefer diskful if no storage pool
+  * support setting disk size on instantiate template ui
+  * use xmlrunner and produce junit XMLs
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Fri, 29 May 2020 09:11:23 +0000
+
+linstor-opennebula (1.0.6-1) experimental; urgency=medium
+
+  * pre/postmigrate: use datastore info from vm
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Mon, 16 Mar 2020 10:09:19 +0000
+
+linstor-opennebula (1.0.5-1) experimental; urgency=medium
+
+  * resize: Also resize qcow2 image if format is used
+  * unify link(ln) calls into function
+  * unify unlink commands into function
+  * check the command ssh_exec_and_log failed
+  * vm: disk() rename disk_ID param
+  * clone: add prefer_node option
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 12 Mar 2020 11:15:56 +0000
+
+linstor-opennebula (1.0.4-1) experimental; urgency=medium
+
+  * tests: rewrite tests to use py-unittests
+  * arg_host & arg_path native rewrite + unittests
+  * setup.py: remove unused ONE_USER
+  * gitignore: update
+  * Add Jenkinsfile
+  * one/util: remove shlex dep
+  * mv linstor_helper package code to one package
+  * notes.md: fix typos
+  * snap_flatten: do not try if storage pool is ZFS
+  * migrate: fix for maybe missing TEMPLATE arg in OpenNebula 5.10
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 13 Feb 2020 09:00:31 +0000
+
+linstor-opennebula (1.0.3-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * monitor: update the tm/monitor script
+  * live-migrate: fix mixed system-datastore migration
+  * ensure there is a float result
+
+ -- Rene Peinthor <peinthor@gmail.com>  Tue, 28 Jan 2020 13:08:43 +0100
+
+linstor-opennebula (1.0.2-1) experimental; urgency=medium
+
+  * switch default to python3
+  * makefile: fix grep waiting for stdin
+  * python3: bytes to str encoding
+  * migrate: Opennebula 5.10.1 does not provide the TEMPL XML as argument
+  * dd-copy: do not try copy an additional block if block count matches exact
+  * monitor: Fix monitor script if only a resource group method is used
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 14 Jan 2020 12:59:18 +0000
+
+linstor-opennebula (1.0.1-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * bump package release
+  * clone: fix cloning into a different storage pool than clone source
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Wed, 18 Dec 2019 08:15:53 +0100
+
+linstor-opennebula (1.0.0-2) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * Depend on newer python-linstor
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 14 Nov 2019 14:38:20 +0100
+
+linstor-opennebula (1.0.0-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * mvds: fix log typo
+  * mkfs/mkimage: fix incorrect escape sequence
+  * resource-groups: Support and use linstor resource groups
+  * docu: update and move documentation to linstor user guide
+  * remove duplicate log message
+  * depend on new python-linstor for resource-group features
+
+  [ Philipp Reisner ]
+  * Remove dependency on linstor-client
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Fri, 25 Oct 2019 10:18:25 +0200
+
+linstor-opennebula (0.9.8-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * code cleanup
+  * context: do not try to create a new context image all the time
+  * tm/mv: fix VM move if the src host is offline
+  * tm/mkimage: check exit codes and fix typos
+  * extender/clone: do not fail if snapshot delete fails
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Wed, 10 Jul 2019 10:41:24 +0200
+
+linstor-opennebula (0.9.7-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * datastore/cp: set better dd options
+  * monitor: fix calculate space for LINSTOR_DEPLOYMENT_NODES SETTING
+  * use DfltStorPool if no LINSTOR_STORAGE_POOL was set
+  * context: generate unique context image names
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Fri, 28 Jun 2019 08:59:52 +0200
+
+linstor-opennebula (0.9.6-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * tm/delete: fix delete vm folder calls (system DS)
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 13 Jun 2019 09:08:51 +0200
+
+linstor-opennebula (0.9.5-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * extender-delete: work around a regression in python-linstor
+  * README: update TM_MAD_CONF for Opennebula 5.8
+  * context-vms: fix bugs with VM's without context images
+  * extender/clone: always delete temporary snapshot
+  * tm/cpds: fix incorrect source image names
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 06 Jun 2019 11:15:25 +0200
+
+linstor-opennebula (0.9.4-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * REAMDE.md: updates and fix typos
+  * fix resource still in use after clone
+  * clone: Fix clone mode copy if source is currently primary.
+  * Revert "fix resource still in use after clone"
+  * wait a bit until we are sure dd closed the block device
+  * extener: do not use forbidden proto_msg api
+  * fix monitor if node is down
+  * better handle missing device_paths
+  * require python linstor 0.9.4 >=
+  * explicitly specify python2
+  * fix linebreak
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 21 May 2019 08:41:25 +0200
+
+linstor-opennebula (0.9.3-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * live-migrate: only try to migrate linstor resources
+  * support volatile disks in linstor system ds
+  * README.md: add volatile disk live-migration note
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Fri, 01 Feb 2019 09:32:46 +0100
+
+linstor-opennebula (0.9.2-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * tm/snap*: fix snapshot delete and revert with non peristent images
+  * tm/cpds: use correct resource for non persistent images
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Wed, 23 Jan 2019 11:33:56 +0100
+
+linstor-opennebula (0.9.1-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * README: fix formatting
+  * README: add linstor to system datastore configuration
+
+  [ Roland Kammerer ]
+  * rename to linstor-opennebula
+
+ -- Roland Kammerer <roland.kammerer@linbit.com>  Fri, 04 Jan 2019 11:27:06 +0100
+
+addon-linstor (0.9.0-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * readme: add LINSTOR_CLONE_MODE
+  * NOTES: add dev notes on how to trigger actions
+  * linstor_helper: copy/implement calculate_space, deploy, clone
+  * one/datastore: auto_place is an int
+  * one/driver_action: add type annotations
+  * reimplement all driver actions to use python-linstor api
+  * remove now unused resource module
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Thu, 20 Dec 2018 10:02:49 +0100
+
+addon-linstor (0.2.6-1) experimental; urgency=medium
+
+  [ Rene Peinthor ]
+  * fix wrong __str__ indentation
+  * rm: fix unknown IMAGE_PREFIX and improve error reporting
+  * get LINSTOR_CONTROLLERS from datastore
+  * add resize functionality
+  * cpds,resize: add traceback info
+  * store the original data xml for action/datastore/image
+  * None should be compared with 'is'
+  * add a new clone mode 'copy'
+  * improve error logging for python exceptions
+  * clone: use clone mode "copy" if cloning to a different datastore
+  * mvds: fix typo
+  * readme: add missing datastore configuration fields
+  * system_ds: add support for using linstor as system datastore
+  * gitignore: add .idea/ directory
+  * gitignore: add build files
+  * setup: add python-linstor dependency
+  * Revert "move debian packaging stuff off master"
+
+  [ Hayley Swimelar ]
+  * add up2date dep to debrelease
+
+  [ Roland Kammerer ]
+  * Makefile: fix indenting, make a bit more idiomatic
+
+ -- Rene Peinthor <rene.peinthor@linbit.com>  Tue, 11 Dec 2018 12:38:46 +0100
+
+addon-linstor (0.2.5-1) experimental; urgency=medium
+
+  * Fix issue preventing resources from being deleted on clusters without
+    snapshots
+
+ -- Hayley Swimelar <hayley@linbit.com>  Tue, 27 Nov 2018 09:55:17 -0800
+
+addon-linstor (0.2.3-1) experimental; urgency=medium
+
+  * New upstream release
+
+ -- Roland Kammerer <roland.kammerer@linbit.com>  Mon, 05 Nov 2018 16:55:09 +0100
+
+addon-linstor (0.2.1-1) experimental; urgency=medium
+
+  * New upstream release
+
+ -- Roland Kammerer <roland.kammerer@linbit.com>  Wed, 03 Oct 2018 13:47:16 +0200
+
+addon-linstor (0.2.0-1) experimental; urgency=medium
+
+  * New upstream release
+
+ -- Roland Kammerer <roland.kammerer@linbit.com>  Tue, 02 Oct 2018 15:13:48 +0200

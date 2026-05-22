@@ -1,0 +1,14 @@
+.tox/*
+*__pycache__*
+*.pyc
+.pytest_cache/*
+.idea/*
+.eggs/
+venv/*
+test-reports/*
+
+build/
+dist/
+linstor_opennebula.egg-info/
+MANIFEST
+.version
