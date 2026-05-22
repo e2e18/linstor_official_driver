@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -22,18 +22,23 @@ import random
 import sys
 
 from linstor import SizeCalc
-from one.extender import deploy
+from encryption_helper import get_encryption_params
+from extender import deploy
 from one import consts, driver_action, util
-from one.extender import get_device_path
+from extender import get_device_path
+from __init__ import IMAGE_PREFIX
+from logger import log
 
 
 def main():
+    log.info("Entering datastore mkfs")
     util.log_info("Entering datastore mkfs.")
 
     arg_driver_action, arg_image_id = util.get_datastore_args()
     driver = driver_action.DriverAction(arg_driver_action)
+    resource_name = "{}-{}".format(IMAGE_PREFIX, arg_image_id)
 
-    resource_name = "{}-{}".format(consts.IMAGE_PREFIX, arg_image_id)
+    encryption_enabled, encryption_passphrase = get_encryption_params(driver)
 
     is_version6 = util.one_version_larger(5, 12)
 
@@ -59,7 +64,9 @@ def main():
         linstor_controllers=driver.datastore.linstor_controllers,
         resource_name=resource_name,
         vlm_size_str=driver.image.size + "MiB",
-        resource_group=driver.datastore.linstor_resource_group
+        resource_group=driver.datastore.linstor_resource_group,
+        encryption_enabled = encryption_enabled,
+        encryption_passphrase = encryption_passphrase
     )
 
     device_path = get_device_path(res)
@@ -90,10 +97,12 @@ mkfs_command "{devp}" "{format}" "{size}" "$SUPPORTED_FS" "{fs}" "$FS_OPTS"'.for
         error_msg="Error mkfs_command for resource {}, on {}".format(res, res_host))
 
     if int(rc) != 0:
+        log.error("mkfs_command failed for resource {r} on {h}, rc={rc}".format(r=res, h=res_host, rc=rc))
         res.delete()
         sys.exit(1)
 
     util.log_info("Finished mkfs_command {} on {} at {}".format(format_, res, res_host))
+    log.info("Exiting datastore mkfs successfully, resource={}".format(res.name))
     util.log_info("Exiting datastore mkfs.")
 
     print(res.name)

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -21,22 +21,30 @@ from __future__ import print_function
 
 import sys
 
-from one.extender import get_device_path, deploy
+from encryption_helper import get_encryption_params
+from extender import get_device_path, deploy
 from one import consts, driver_action, util
+from __init__ import  IMAGE_PREFIX
+from logger import log
 
 
 def main():
+    log.info("Entering datastore cp")
     util.log_info("Entering datastore cp")
 
     arg_driver_action, arg_image_id = util.get_datastore_args()
     driver = driver_action.DriverAction(arg_driver_action)
-    resource_name = "{}-{}".format(consts.IMAGE_PREFIX, arg_image_id)
+    resource_name = "{}-{}".format(IMAGE_PREFIX, arg_image_id)
+
+    encryption_enabled, encryption_passphrase = get_encryption_params(driver)
 
     res = deploy(
         linstor_controllers=driver.datastore.linstor_controllers,
         resource_name=resource_name,
         vlm_size_str=driver.image.size + "MiB",
-        resource_group=driver.datastore.linstor_resource_group
+        resource_group=driver.datastore.linstor_resource_group,
+        encryption_enabled = encryption_enabled,
+        encryption_passphrase = encryption_passphrase
     )
 
     util.set_up_datastore(
@@ -56,7 +64,7 @@ def main():
                 driver.image.sha1,
                 driver.image.no_decompress,
                 driver.image.limit_transfer_bw,
-                driver.image.path,
+                f'"{driver.image.path}"',
                 "-",
             ]
         )
@@ -69,7 +77,7 @@ def main():
             "Downloading {} to the image repository".format(driver.image.path)
         )
 
-        if int(util.check_restricted(driver.image.path)) == 1:
+        if int(util.check_restricted(f'"{driver.image.path}"')) == 1:
             util.log_error(
                 "Not allowed to copy images from {}".format(
                     driver.datastore.restricted_dirs
@@ -113,11 +121,13 @@ def main():
     )
 
     if int(rc) != 0:
+        log.error("Error copying data to {r} on {n}, rc={rc}".format(r=res.name, n=dest_node, rc=rc))
         res.delete()
         sys.exit(1)
 
     qemu_format = util.detect_image_format(dest_node, device_path)
 
+    log.info("Exiting datastore cp successfully, resource={r} format={f}".format(r=res.name, f=qemu_format))
     util.log_info("Exiting datastore cp")
 
     print(res.name, qemu_format)

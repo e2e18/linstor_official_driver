@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -20,12 +20,14 @@ limitations under the License.
 
 import sys
 
-from one.extender import clone, delete, get_storage_pool_names
+from extender import clone, delete, get_storage_pool_names
 from linstor import Resource, MultiLinstor
 from one import consts, driver_action, util
-
+from __init__ import SNAP_PREFIX
+from logger import log
 
 def main():
+    log.info("Entering datastore/snap_flatten")
     util.log_info("Entering datastore/snap_flatten")
 
     arg_driver_action, arg_image_id = util.get_datastore_args()
@@ -37,11 +39,12 @@ def main():
 
         for stor_pool in stor_pool_resp.storage_pools:
             if stor_pool.provider_kind.startswith("ZFS"):
+                log.error("Cannot flatten snapshots with ZFS storage pool")
                 util.log_error("Cannot flatten snapshots with ZFS storage pool")
                 sys.exit(2)
 
     tmp_res_name = driver.image.source + "-flatten"
-    snapshot_name = "{}-{}".format(consts.SNAP_PREFIX, driver.image.target_snap)
+    snapshot_name = "{}-{}".format(SNAP_PREFIX, driver.image.target_snap)
     res = Resource(name=driver.image.source, uri=driver.datastore.linstor_controllers)
     util.log_info("Creating temporary resource '{rt}' from selected snapshot '{s}'".format(
         rt=tmp_res_name,
@@ -63,6 +66,7 @@ def main():
         util.log_info("Deleting temporary resource '{r}'".format(r=tmp_res.name))
         tmp_res.delete()
 
+    log.info("Exiting datastore/snap_flatten successfully")
     util.log_info("Exiting datastore/snap_flatten")
 
 

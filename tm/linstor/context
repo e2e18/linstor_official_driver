@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -23,7 +23,8 @@ import sys
 import subprocess
 from one import util, vm
 from one.datastore import Datastore
-from one.extender import delete_vm_contexts
+from extender import delete_vm_contexts
+from logger import log
 
 DST = sys.argv[-3]
 VM_ID = int(sys.argv[-2])
@@ -31,6 +32,7 @@ DS_ID = sys.argv[-1]
 
 
 def main():
+    log.info("Entering tm/context dst:{h} vm_id:{v} ds_id:{ds}".format(h=DST, v=VM_ID, ds=DS_ID))
     util.log_info("Entering tm/context on {h}.".format(h=DST))
 
     datastore = Datastore(util.show_ds(DS_ID))
@@ -50,6 +52,7 @@ def main():
     cmd = ["/var/lib/one/remotes/tm/ssh/context"] + arguments
     process = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
+    log.info("tm/ssh/context finished with rc={r}".format(r=process.returncode))
     util.log_info("tm/ssh/context finished with {r}.".format(r=process.returncode))
     sys.exit(process.returncode)
 

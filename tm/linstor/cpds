@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -21,10 +21,12 @@ from __future__ import print_function
 
 import sys
 
-from one.extender import clone, get_rsc_name
+from extender import clone, get_rsc_name
 from linstor import Resource
 from one import util, vm
 from one.datastore import Datastore
+from __init__ import  get_resource_name
+from logger import log
 
 SRC = sys.argv[1]
 DST = sys.argv[2]  # clone name
@@ -33,6 +35,7 @@ DS_ID = sys.argv[5]
 
 
 def main():
+    log.info("Entering tm cpds with args: " + str(sys.argv[1:]))
     util.log_info("Entering tm cpds with " + str(sys.argv[1:]))
 
     src_host = util.arg_host(SRC)
@@ -43,6 +46,8 @@ def main():
 
     res_name = get_rsc_name(target_vm, disk_id)
     util.log_info("SOURCE IMAGE: " + res_name)
+    res_name = get_resource_name(res_name)
+
 
     res = Resource(res_name, datastore.linstor_controllers)
     success, _ = clone(
@@ -52,9 +57,11 @@ def main():
         prefer_node=src_host
     )
 
+    log.info("Exiting tm cpds with " + ("success" if success else "error"))
     util.log_info("Exiting tm cpds with " + "success." if success else "error.")
 
     if not success:
+        log.error("tm cpds clone failed")
         sys.exit(1)
 
 

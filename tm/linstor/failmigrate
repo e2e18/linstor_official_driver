@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/bash
 
 SRC_HOST=$1
 DST_HOST=$2

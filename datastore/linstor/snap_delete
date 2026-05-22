@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -19,17 +19,20 @@ limitations under the License.
 
 from linstor import Resource
 from one import consts, driver_action, util
-
+from __init__ import SNAP_PREFIX
+from logger import log
 
 def main():
+    log.info("Entering datastore/snap_delete")
     util.log_info("Entering datastore/snap_delete")
 
     arg_driver_action, arg_image_id = util.get_datastore_args()
     driver = driver_action.DriverAction(arg_driver_action)
 
     res = Resource(name=driver.image.source, uri=driver.datastore.linstor_controllers)
-    res.snapshot_delete("{}-{}".format(consts.SNAP_PREFIX, driver.image.target_snap))
+    res.snapshot_delete("{}-{}".format(SNAP_PREFIX, driver.image.target_snap))
 
+    log.info("Exiting datastore/snap_delete successfully")
     util.log_info("Exiting datastore/snap_delete")
 
 

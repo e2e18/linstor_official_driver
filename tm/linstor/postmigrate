@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -25,7 +25,9 @@ import io
 from linstor import Resource
 from one import util, vm
 from one.datastore import Datastore
-from one.extender import get_rsc_name, get_current_context, is_device_open
+from extender import get_rsc_name, get_current_context, is_device_open
+from __init__ import  get_resource_name
+from logger import log
 
 SRC_HOST = sys.argv[1]
 DST_HOST = sys.argv[2]
@@ -35,6 +37,8 @@ DS_ID = sys.argv[5]
 
 
 def main():
+    log.info("Entering tm/postmigrate from='{f}' to='{t}' vm_id={v} ds_id={ds}".format(
+        f=SRC_HOST, t=DST_HOST, v=VM_ID, ds=DS_ID))
     util.log_info("Entering tm/postmigrate, from='{f}' to='{t}'".format(f=SRC_HOST, t=DST_HOST))
 
     try:
@@ -54,6 +58,7 @@ def main():
         if target_vm.tm_mad(disk) == "linstor":
             image_datastore = Datastore(util.show_ds(target_vm.disk_datastore_id(disk)))
             res_name = get_rsc_name(target_vm, disk)
+            res_name = get_resource_name(res_name)
             res = Resource(name=res_name, uri=image_datastore.linstor_controllers)
 
             if res.volumes and not is_device_open(src_host, res.volumes[0].device_path):
@@ -85,6 +90,7 @@ def main():
     # do not delete if we are on a shared fileystem
     util.rm_shared_safe(src_host, dst_dir)
 
+    log.info("Exiting tm/postmigrate successfully")
     util.log_info("Exiting tm/postmigrate")
 
 

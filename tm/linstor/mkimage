@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -24,8 +24,9 @@ import os
 
 from one import util, consts
 from one.datastore import Datastore
-from one.extender import deploy, get_device_path
+from extender import deploy, get_device_path
 from linstor import SizeCalc
+from logger import log
 
 SIZE = sys.argv[1]
 FORMAT = sys.argv[2]
@@ -35,6 +36,8 @@ DS_ID = sys.argv[5]
 
 
 def main():
+    log.info("Entering tm/mkimage dst:{h} size:{s} format:{f} vm_id:{v} ds_id:{ds}".format(
+        h=DST, s=SIZE, f=FORMAT, v=VM_ID, ds=DS_ID))
     util.log_info("Entering tm/mkimage on {h} size {s}.".format(h=DST, s=SIZE))
 
     disk_id = DST.split(".")[-1].strip()
@@ -45,7 +48,7 @@ def main():
 
     datastore = Datastore(util.show_ds(DS_ID))
 
-    res_name = consts.VOLATILE_PREFIX + "-vm{vm_id}-disk{disk_id}".format(vm_id=VM_ID, disk_id=disk_id)
+    res_name = consts.VOLATILE_PREFIX + "-vm-{vm_id}-disk-{disk_id}".format(vm_id=VM_ID, disk_id=disk_id)
 
     resource = deploy(
         linstor_controllers=datastore.linstor_controllers,
@@ -70,11 +73,13 @@ def main():
             error_msg="Error mkimage {}, on {}".format(device_path, dst_host))
 
         if rc != 0:
+            log.error("mkfs failed on {h} for {d}, rc={r}".format(h=dst_host, d=device_path, r=rc))
             sys.exit(rc)
 
     # link drbd device
     util.link_file(dst_host, dst_dir, dst_path, device_path, res_name)
 
+    log.info("Exiting tm/mkimage successfully")
     util.log_info("Leaving tm/mkimage successfully.")
 
 

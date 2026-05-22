@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # -*- coding: utf-8 -*-
 """
 OpenNebula Driver for Linstor
@@ -19,13 +19,15 @@ limitations under the License.
 from __future__ import print_function
 
 import linstor
-from one.extender import calculate_space
+from extender import calculate_space
 from one import driver_action, util
+from logger import log
 
 
 def main():
     arg_driver_action, arg_image_id = util.get_datastore_args(expected_arg_count=1)
     driver = driver_action.DriverAction(arg_driver_action)
+    log.info("Entering datastore monitor[{n}]".format(n=driver.datastore.name))
     util.log_info("Entering datastore monitor[{n}]".format(n=driver.datastore.name))
 
     with linstor.MultiLinstor(linstor.MultiLinstor.controller_uri_list(driver.datastore.linstor_controllers)) as lin:
@@ -49,6 +51,8 @@ def main():
             )
         )
 
+    log.info("Exiting datastore monitor[{n}] used={u} total={t} free={f}".format(
+        n=driver.datastore.name, u=stor_pool_used, t=stor_pool_total, f=stor_pool_free))
     util.log_info("Exiting datastore monitor[{n}/{u}/{t}/{f}].".format(
         n=driver.datastore.name, u=stor_pool_used, t=stor_pool_total, f=stor_pool_free)
     )

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/bash
 
 ORIG_LOCATION="/var/lib/one/remotes/tm/shared/$(basename $0)"
 
